@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Downloaded AI weights & rendered videos (never commit large binaries)
+models/
+*.pth
+*.pth.part
+output/
+*.mp4
+*.webm
+*.mov
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
