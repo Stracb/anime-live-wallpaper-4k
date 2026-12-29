@@ -38,6 +38,9 @@ pip install -e .
 ## Quick Start / 快速上手
 
 ```bash
+# List all built-in atmosphere presets / 查看所有内置氛围预设
+python -m anime_live_wallpaper --list-presets
+
 # Default: 4x anime super-resolution + 4K (3840px wide) seamless 12s MP4
 python -m anime_live_wallpaper input.jpg -o output/live-4k.mp4 --preset lily
 
@@ -53,6 +56,7 @@ python -m anime_live_wallpaper input.jpg --preset calm --width 1920 --no-sr
 | Flag | Default | Description |
 | --- | --- | --- |
 | `--preset` | `lily` | `lily` / `wind` / `tech` / `calm` |
+| `--list-presets` | `False` | 列出所有内置氛围预设说明并退出 |
 | `--width` | `3840` | 输出视频宽度（自动按原图比例对齐 16 的倍数） |
 | `--fps` | `30` | 帧率 |
 | `--duration` | `12` | 循环时长（秒） |

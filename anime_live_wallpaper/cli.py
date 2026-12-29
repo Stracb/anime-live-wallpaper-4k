@@ -27,7 +27,8 @@ def build_parser() -> argparse.ArgumentParser:
         prog="anime-live-wallpaper",
         description="Turn any static anime illustration into a razor-sharp 4K seamless-looping live wallpaper MP4.",
     )
-    p.add_argument("input", type=Path, help="Path to source anime image (JPG / PNG / WebP).")
+    p.add_argument("input", nargs="?", type=Path, default=None, help="Path to source anime image (JPG / PNG / WebP).")
+    p.add_argument("--list-presets", action="store_true", help="List available atmosphere presets and exit.")
     p.add_argument("-o", "--output", type=Path, default=None, help="Output MP4 path (default: <input>-live.mp4).")
     p.add_argument(
         "--preset",
@@ -55,7 +56,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.list_presets:
+        print("Available atmosphere presets:")
+        for key in sorted(PRESETS.keys()):
+            preset = PRESETS[key]
+            print(f"  - {preset.name:<6} : {preset.description}")
+        return 0
+
+    if args.input is None:
+        parser.error("the following arguments are required: input")
     if not args.input.is_file():
         print(f"Error: input image not found: {args.input}", file=sys.stderr)
         return 1
